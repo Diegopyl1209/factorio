@@ -1,0 +1,70 @@
+#+TITLE: Planificador de producción para Factorio
+
+Proyecto semestral de /Grafos y Algoritmos/. Dado un producto de Factorio 1.1 y una tasa de
+producción (unidades por minuto), calcula el plan de menor costo (electricidad y contaminación):
+qué receta usar en cada producto, qué tipo y cuántas máquinas instalar, y cuántas materias primas
+se necesitan. El método y los resultados están en el informe (se entrega aparte, en PDF).
+
+- *Web:* https://diegopyl1209.github.io/factorio/
+- *Repositorio:* https://github.com/diegopyl1209/factorio
+
+La web se ejecuta en el navegador (con Pyodide) y usa los mismos =planificador.py=, =web_app.py= y
+=datos_factorio.json= de este repositorio.
+
+* Uso de la web
+
+1. Elegir el *producto objetivo* (se puede escribir para buscar, por ejemplo =chemical-science-pack=).
+2. Indicar la *tasa* en unidades por minuto.
+3. Ajustar el *peso α* de la electricidad (la contaminación pesa 1 − α).
+4. Opcional: *materias primas adicionales* (productos que se dan por disponibles, por ejemplo
+   =iron-plate,copper-plate=) y *mejora local* (el refinamiento descrito en el informe).
+5. Pulsar *Calcular*.
+
+La primera carga tarda algunos segundos. Para ejecutarla en el computador
+(abrir =index.html= con doble clic no funciona), desde esta carpeta:
+
+#+BEGIN_SRC sh
+python3 -m http.server 8000      # y abrir http://localhost:8000
+#+END_SRC
+
+* Línea de comandos (como en el informe)
+
+Requiere Python 3.9 o superior. =numpy= y =scipy= solo se necesitan para =--lp=.
+
+#+BEGIN_SRC sh
+pip install -r requirements.txt
+python3 planificador.py chemical-science-pack 60 --alfa 0.5 --refinar --lp --dot plan.dot
+#+END_SRC
+
+Opciones: =--alfa= (peso de la electricidad, entre 0 y 1), =--crudas= (productos tratados como
+materia prima, separados por coma), =--refinar= (mejora local), =--lp= (contraste con programación
+lineal) y =--dot archivo= (grafo resultado en formato Graphviz).
+
+Las tablas del informe se reproducen con:
+
+#+BEGIN_SRC sh
+python3 experimentos.py                      # datos reales (unos segundos)
+python3 sintetico.py --instancias 150        # instancias sintéticas (unos 2 minutos)
+#+END_SRC
+
+* Archivos
+
+| Archivo                           | Descripción                                                                                |
+|-----------------------------------+--------------------------------------------------------------------------------------------|
+| =planificador.py=                 | Algoritmo, programa lineal de referencia y línea de comandos                               |
+| =datos_factorio.json=             | Recetas y máquinas de Factorio 1.1 filtradas y sin ciclos                                  |
+| =preparar_datos.py=               | Genera =datos_factorio.json= desde los datos de FactorioLab (=public/data/1.1/data.json=)  |
+| =experimentos.py=, =sintetico.py= | Reproducen las tablas del informe                                                          |
+| =index.html=, =web_app.py=        | Interfaz web                                                                               |
+| =vendor/=                         | Pyodide 0.29.5 y Viz.js 3.32.0 (bibliotecas de terceros de la web)                         |
+| =requirements.txt=                | Dependencias de la línea de comandos                                                       |
+
+* Regenerar los datos (opcional)
+
+=datos_factorio.json= ya está incluido. Para regenerarlo se necesita el archivo =data.json= de
+Factorio 1.1 de FactorioLab (https://github.com/factoriolab/factoriolab, ruta
+=public/data/1.1/data.json=):
+
+#+BEGIN_SRC sh
+python3 preparar_datos.py data.json datos_factorio.json
+#+END_SRC

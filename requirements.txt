@@ -1,4 +1,2 @@
-streamlit>=1.50
 numpy
-scipy
-pandas
+scipy>=1.6
