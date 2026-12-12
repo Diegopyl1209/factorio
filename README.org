@@ -3,7 +3,7 @@
 Proyecto semestral de /Grafos y Algoritmos/. Dado un producto de Factorio 1.1 y una tasa de
 producción (unidades por minuto), calcula el plan de menor costo (electricidad y contaminación):
 qué receta usar en cada producto, qué tipo y cuántas máquinas instalar, y cuántas materias primas
-se necesitan. El método y los resultados están en el informe (se entrega aparte, en PDF).
+se necesitan. El método y los resultados están en el informe.
 
 - *Web:* https://diegopyl1209.github.io/factorio/
 - *Repositorio:* https://github.com/diegopyl1209/factorio
