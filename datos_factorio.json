@@ -1,0 +1,3170 @@
+{
+ "fuente": "FactorioLab, datos de Factorio 1.1",
+ "maquinas": {
+  "assembling-machine-1": {
+   "nombre": "Assembling machine 1",
+   "velocidad": 0.5,
+   "kw": 75,
+   "contaminacion": 4
+  },
+  "assembling-machine-2": {
+   "nombre": "Assembling machine 2",
+   "velocidad": 0.75,
+   "kw": 150,
+   "contaminacion": 3
+  },
+  "assembling-machine-3": {
+   "nombre": "Assembling machine 3",
+   "velocidad": 1.25,
+   "kw": 375,
+   "contaminacion": 2
+  },
+  "chemical-plant": {
+   "nombre": "Chemical plant",
+   "velocidad": 1,
+   "kw": 210,
+   "contaminacion": 4
+  },
+  "oil-refinery": {
+   "nombre": "Oil refinery",
+   "velocidad": 1,
+   "kw": 420,
+   "contaminacion": 6
+  },
+  "centrifuge": {
+   "nombre": "Centrifuge",
+   "velocidad": 1,
+   "kw": 350,
+   "contaminacion": 4
+  },
+  "electric-furnace": {
+   "nombre": "Electric furnace",
+   "velocidad": 2,
+   "kw": 180,
+   "contaminacion": 1
+  }
+ },
+ "recetas": {
+  "wooden-chest": {
+   "nombre": "Wooden chest",
+   "tiempo": 0.5,
+   "entrada": {
+    "wood": 2
+   },
+   "salida": {
+    "wooden-chest": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "iron-chest": {
+   "nombre": "Iron chest",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-plate": 8
+   },
+   "salida": {
+    "iron-chest": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "steel-chest": {
+   "nombre": "Steel chest",
+   "tiempo": 0.5,
+   "entrada": {
+    "steel-plate": 8
+   },
+   "salida": {
+    "steel-chest": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "storage-tank": {
+   "nombre": "Storage tank",
+   "tiempo": 3,
+   "entrada": {
+    "iron-plate": 20,
+    "steel-plate": 5
+   },
+   "salida": {
+    "storage-tank": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "transport-belt": {
+   "nombre": "Transport belt",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-plate": 1,
+    "iron-gear-wheel": 1
+   },
+   "salida": {
+    "transport-belt": 2
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "fast-transport-belt": {
+   "nombre": "Fast transport belt",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-gear-wheel": 5,
+    "transport-belt": 1
+   },
+   "salida": {
+    "fast-transport-belt": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "express-transport-belt": {
+   "nombre": "Express transport belt",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-gear-wheel": 10,
+    "fast-transport-belt": 1,
+    "lubricant": 20
+   },
+   "salida": {
+    "express-transport-belt": 1
+   },
+   "maquinas": [
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "underground-belt": {
+   "nombre": "Underground belt",
+   "tiempo": 1,
+   "entrada": {
+    "iron-plate": 10,
+    "transport-belt": 5
+   },
+   "salida": {
+    "underground-belt": 2
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "fast-underground-belt": {
+   "nombre": "Fast underground belt",
+   "tiempo": 2,
+   "entrada": {
+    "iron-gear-wheel": 40,
+    "underground-belt": 2
+   },
+   "salida": {
+    "fast-underground-belt": 2
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "express-underground-belt": {
+   "nombre": "Express underground belt",
+   "tiempo": 2,
+   "entrada": {
+    "iron-gear-wheel": 80,
+    "fast-underground-belt": 2,
+    "lubricant": 40
+   },
+   "salida": {
+    "express-underground-belt": 2
+   },
+   "maquinas": [
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "splitter": {
+   "nombre": "Splitter",
+   "tiempo": 1,
+   "entrada": {
+    "electronic-circuit": 5,
+    "iron-plate": 5,
+    "transport-belt": 4
+   },
+   "salida": {
+    "splitter": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "fast-splitter": {
+   "nombre": "Fast splitter",
+   "tiempo": 2,
+   "entrada": {
+    "splitter": 1,
+    "iron-gear-wheel": 10,
+    "electronic-circuit": 10
+   },
+   "salida": {
+    "fast-splitter": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "express-splitter": {
+   "nombre": "Express splitter",
+   "tiempo": 2,
+   "entrada": {
+    "fast-splitter": 1,
+    "iron-gear-wheel": 10,
+    "advanced-circuit": 10,
+    "lubricant": 80
+   },
+   "salida": {
+    "express-splitter": 1
+   },
+   "maquinas": [
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "burner-inserter": {
+   "nombre": "Burner inserter",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-plate": 1,
+    "iron-gear-wheel": 1
+   },
+   "salida": {
+    "burner-inserter": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "inserter": {
+   "nombre": "Inserter",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 1,
+    "iron-gear-wheel": 1,
+    "iron-plate": 1
+   },
+   "salida": {
+    "inserter": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "long-handed-inserter": {
+   "nombre": "Long-handed inserter",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-gear-wheel": 1,
+    "iron-plate": 1,
+    "inserter": 1
+   },
+   "salida": {
+    "long-handed-inserter": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "fast-inserter": {
+   "nombre": "Fast inserter",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 2,
+    "iron-plate": 2,
+    "inserter": 1
+   },
+   "salida": {
+    "fast-inserter": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "filter-inserter": {
+   "nombre": "Filter inserter",
+   "tiempo": 0.5,
+   "entrada": {
+    "fast-inserter": 1,
+    "electronic-circuit": 4
+   },
+   "salida": {
+    "filter-inserter": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "stack-inserter": {
+   "nombre": "Stack inserter",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-gear-wheel": 15,
+    "electronic-circuit": 15,
+    "advanced-circuit": 1,
+    "fast-inserter": 1
+   },
+   "salida": {
+    "stack-inserter": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "stack-filter-inserter": {
+   "nombre": "Stack filter inserter",
+   "tiempo": 0.5,
+   "entrada": {
+    "stack-inserter": 1,
+    "electronic-circuit": 5
+   },
+   "salida": {
+    "stack-filter-inserter": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "small-electric-pole": {
+   "nombre": "Small electric pole",
+   "tiempo": 0.5,
+   "entrada": {
+    "wood": 1,
+    "copper-cable": 2
+   },
+   "salida": {
+    "small-electric-pole": 2
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "medium-electric-pole": {
+   "nombre": "Medium electric pole",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-stick": 4,
+    "steel-plate": 2,
+    "copper-plate": 2
+   },
+   "salida": {
+    "medium-electric-pole": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "big-electric-pole": {
+   "nombre": "Big electric pole",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-stick": 8,
+    "steel-plate": 5,
+    "copper-plate": 5
+   },
+   "salida": {
+    "big-electric-pole": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "substation": {
+   "nombre": "Substation",
+   "tiempo": 0.5,
+   "entrada": {
+    "steel-plate": 10,
+    "advanced-circuit": 5,
+    "copper-plate": 5
+   },
+   "salida": {
+    "substation": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "pipe": {
+   "nombre": "Pipe",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-plate": 1
+   },
+   "salida": {
+    "pipe": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "pipe-to-ground": {
+   "nombre": "Pipe to ground",
+   "tiempo": 0.5,
+   "entrada": {
+    "pipe": 10,
+    "iron-plate": 5
+   },
+   "salida": {
+    "pipe-to-ground": 2
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "pump": {
+   "nombre": "Pump",
+   "tiempo": 2,
+   "entrada": {
+    "engine-unit": 1,
+    "steel-plate": 1,
+    "pipe": 1
+   },
+   "salida": {
+    "pump": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "rail": {
+   "nombre": "Rail",
+   "tiempo": 0.5,
+   "entrada": {
+    "stone": 1,
+    "iron-stick": 1,
+    "steel-plate": 1
+   },
+   "salida": {
+    "rail": 2
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "train-stop": {
+   "nombre": "Train stop",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 5,
+    "iron-plate": 6,
+    "iron-stick": 6,
+    "steel-plate": 3
+   },
+   "salida": {
+    "train-stop": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "rail-signal": {
+   "nombre": "Rail signal",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 1,
+    "iron-plate": 5
+   },
+   "salida": {
+    "rail-signal": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "rail-chain-signal": {
+   "nombre": "Rail chain signal",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 1,
+    "iron-plate": 5
+   },
+   "salida": {
+    "rail-chain-signal": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "locomotive": {
+   "nombre": "Locomotive",
+   "tiempo": 4,
+   "entrada": {
+    "engine-unit": 20,
+    "electronic-circuit": 10,
+    "steel-plate": 30
+   },
+   "salida": {
+    "locomotive": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "cargo-wagon": {
+   "nombre": "Cargo wagon",
+   "tiempo": 1,
+   "entrada": {
+    "iron-gear-wheel": 10,
+    "iron-plate": 20,
+    "steel-plate": 20
+   },
+   "salida": {
+    "cargo-wagon": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "fluid-wagon": {
+   "nombre": "Fluid wagon",
+   "tiempo": 1.5,
+   "entrada": {
+    "iron-gear-wheel": 10,
+    "steel-plate": 16,
+    "pipe": 8,
+    "storage-tank": 1
+   },
+   "salida": {
+    "fluid-wagon": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "artillery-wagon": {
+   "nombre": "Artillery wagon",
+   "tiempo": 4,
+   "entrada": {
+    "engine-unit": 64,
+    "iron-gear-wheel": 10,
+    "steel-plate": 40,
+    "pipe": 16,
+    "advanced-circuit": 20
+   },
+   "salida": {
+    "artillery-wagon": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "car": {
+   "nombre": "Car",
+   "tiempo": 2,
+   "entrada": {
+    "engine-unit": 8,
+    "iron-plate": 20,
+    "steel-plate": 5
+   },
+   "salida": {
+    "car": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "tank": {
+   "nombre": "Tank",
+   "tiempo": 5,
+   "entrada": {
+    "engine-unit": 32,
+    "steel-plate": 50,
+    "iron-gear-wheel": 15,
+    "advanced-circuit": 10
+   },
+   "salida": {
+    "tank": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "spidertron": {
+   "nombre": "Spidertron",
+   "tiempo": 10,
+   "entrada": {
+    "exoskeleton-equipment": 4,
+    "fusion-reactor-equipment": 2,
+    "rocket-launcher": 4,
+    "rocket-control-unit": 16,
+    "low-density-structure": 150,
+    "radar": 2,
+    "effectivity-module-3": 2,
+    "raw-fish": 1
+   },
+   "salida": {
+    "spidertron": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "spidertron-remote": {
+   "nombre": "Spidertron remote",
+   "tiempo": 0.5,
+   "entrada": {
+    "rocket-control-unit": 1,
+    "radar": 1
+   },
+   "salida": {
+    "spidertron-remote": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "logistic-robot": {
+   "nombre": "Logistic robot",
+   "tiempo": 0.5,
+   "entrada": {
+    "flying-robot-frame": 1,
+    "advanced-circuit": 2
+   },
+   "salida": {
+    "logistic-robot": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "construction-robot": {
+   "nombre": "Construction robot",
+   "tiempo": 0.5,
+   "entrada": {
+    "flying-robot-frame": 1,
+    "electronic-circuit": 2
+   },
+   "salida": {
+    "construction-robot": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "logistic-chest-active-provider": {
+   "nombre": "Active provider chest",
+   "tiempo": 0.5,
+   "entrada": {
+    "steel-chest": 1,
+    "electronic-circuit": 3,
+    "advanced-circuit": 1
+   },
+   "salida": {
+    "logistic-chest-active-provider": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "logistic-chest-passive-provider": {
+   "nombre": "Passive provider chest",
+   "tiempo": 0.5,
+   "entrada": {
+    "steel-chest": 1,
+    "electronic-circuit": 3,
+    "advanced-circuit": 1
+   },
+   "salida": {
+    "logistic-chest-passive-provider": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "logistic-chest-storage": {
+   "nombre": "Storage chest",
+   "tiempo": 0.5,
+   "entrada": {
+    "steel-chest": 1,
+    "electronic-circuit": 3,
+    "advanced-circuit": 1
+   },
+   "salida": {
+    "logistic-chest-storage": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "logistic-chest-buffer": {
+   "nombre": "Buffer chest",
+   "tiempo": 0.5,
+   "entrada": {
+    "steel-chest": 1,
+    "electronic-circuit": 3,
+    "advanced-circuit": 1
+   },
+   "salida": {
+    "logistic-chest-buffer": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "logistic-chest-requester": {
+   "nombre": "Requester chest",
+   "tiempo": 0.5,
+   "entrada": {
+    "steel-chest": 1,
+    "electronic-circuit": 3,
+    "advanced-circuit": 1
+   },
+   "salida": {
+    "logistic-chest-requester": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "roboport": {
+   "nombre": "Roboport",
+   "tiempo": 5,
+   "entrada": {
+    "steel-plate": 45,
+    "iron-gear-wheel": 45,
+    "advanced-circuit": 45
+   },
+   "salida": {
+    "roboport": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "small-lamp": {
+   "nombre": "Lamp",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 1,
+    "copper-cable": 3,
+    "iron-plate": 1
+   },
+   "salida": {
+    "small-lamp": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "red-wire": {
+   "nombre": "Red wire",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 1,
+    "copper-cable": 1
+   },
+   "salida": {
+    "red-wire": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "green-wire": {
+   "nombre": "Green wire",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 1,
+    "copper-cable": 1
+   },
+   "salida": {
+    "green-wire": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "arithmetic-combinator": {
+   "nombre": "Arithmetic combinator",
+   "tiempo": 0.5,
+   "entrada": {
+    "copper-cable": 5,
+    "electronic-circuit": 5
+   },
+   "salida": {
+    "arithmetic-combinator": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "decider-combinator": {
+   "nombre": "Decider combinator",
+   "tiempo": 0.5,
+   "entrada": {
+    "copper-cable": 5,
+    "electronic-circuit": 5
+   },
+   "salida": {
+    "decider-combinator": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "constant-combinator": {
+   "nombre": "Constant combinator",
+   "tiempo": 0.5,
+   "entrada": {
+    "copper-cable": 5,
+    "electronic-circuit": 2
+   },
+   "salida": {
+    "constant-combinator": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "power-switch": {
+   "nombre": "Power switch",
+   "tiempo": 2,
+   "entrada": {
+    "iron-plate": 5,
+    "copper-cable": 5,
+    "electronic-circuit": 2
+   },
+   "salida": {
+    "power-switch": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "programmable-speaker": {
+   "nombre": "Programmable speaker",
+   "tiempo": 2,
+   "entrada": {
+    "iron-plate": 3,
+    "iron-stick": 4,
+    "copper-cable": 5,
+    "electronic-circuit": 4
+   },
+   "salida": {
+    "programmable-speaker": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "stone-brick": {
+   "nombre": "Stone brick",
+   "tiempo": 3.2,
+   "entrada": {
+    "stone": 2
+   },
+   "salida": {
+    "stone-brick": 1
+   },
+   "maquinas": [
+    "electric-furnace"
+   ]
+  },
+  "concrete": {
+   "nombre": "Concrete",
+   "tiempo": 10,
+   "entrada": {
+    "stone-brick": 5,
+    "iron-ore": 1,
+    "water": 100
+   },
+   "salida": {
+    "concrete": 10
+   },
+   "maquinas": [
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "hazard-concrete": {
+   "nombre": "Hazard concrete",
+   "tiempo": 0.25,
+   "entrada": {
+    "concrete": 10
+   },
+   "salida": {
+    "hazard-concrete": 10
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "refined-concrete": {
+   "nombre": "Refined concrete",
+   "tiempo": 15,
+   "entrada": {
+    "concrete": 20,
+    "iron-stick": 8,
+    "steel-plate": 1,
+    "water": 100
+   },
+   "salida": {
+    "refined-concrete": 10
+   },
+   "maquinas": [
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "refined-hazard-concrete": {
+   "nombre": "Refined hazard concrete",
+   "tiempo": 0.25,
+   "entrada": {
+    "refined-concrete": 10
+   },
+   "salida": {
+    "refined-hazard-concrete": 10
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "landfill": {
+   "nombre": "Landfill",
+   "tiempo": 0.5,
+   "entrada": {
+    "stone": 20
+   },
+   "salida": {
+    "landfill": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "cliff-explosives": {
+   "nombre": "Cliff explosives",
+   "tiempo": 8,
+   "entrada": {
+    "explosives": 10,
+    "grenade": 1,
+    "empty-barrel": 1
+   },
+   "salida": {
+    "cliff-explosives": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "repair-pack": {
+   "nombre": "Repair pack",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 2,
+    "iron-gear-wheel": 2
+   },
+   "salida": {
+    "repair-pack": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "boiler": {
+   "nombre": "Boiler",
+   "tiempo": 0.5,
+   "entrada": {
+    "stone-furnace": 1,
+    "pipe": 4
+   },
+   "salida": {
+    "boiler": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "steam-engine": {
+   "nombre": "Steam engine",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-gear-wheel": 8,
+    "pipe": 5,
+    "iron-plate": 10
+   },
+   "salida": {
+    "steam-engine": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "solar-panel": {
+   "nombre": "Solar panel",
+   "tiempo": 10,
+   "entrada": {
+    "steel-plate": 5,
+    "electronic-circuit": 15,
+    "copper-plate": 5
+   },
+   "salida": {
+    "solar-panel": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "accumulator": {
+   "nombre": "Accumulator",
+   "tiempo": 10,
+   "entrada": {
+    "iron-plate": 2,
+    "battery": 5
+   },
+   "salida": {
+    "accumulator": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "nuclear-reactor": {
+   "nombre": "Nuclear reactor",
+   "tiempo": 8,
+   "entrada": {
+    "concrete": 500,
+    "steel-plate": 500,
+    "advanced-circuit": 500,
+    "copper-plate": 500
+   },
+   "salida": {
+    "nuclear-reactor": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "heat-pipe": {
+   "nombre": "Heat pipe",
+   "tiempo": 1,
+   "entrada": {
+    "steel-plate": 10,
+    "copper-plate": 20
+   },
+   "salida": {
+    "heat-pipe": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "heat-exchanger": {
+   "nombre": "Heat exchanger",
+   "tiempo": 3,
+   "entrada": {
+    "steel-plate": 10,
+    "copper-plate": 100,
+    "pipe": 10
+   },
+   "salida": {
+    "heat-exchanger": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "steam-turbine": {
+   "nombre": "Steam turbine",
+   "tiempo": 3,
+   "entrada": {
+    "iron-gear-wheel": 50,
+    "copper-plate": 50,
+    "pipe": 20
+   },
+   "salida": {
+    "steam-turbine": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "burner-mining-drill": {
+   "nombre": "Burner mining drill",
+   "tiempo": 2,
+   "entrada": {
+    "iron-gear-wheel": 3,
+    "stone-furnace": 1,
+    "iron-plate": 3
+   },
+   "salida": {
+    "burner-mining-drill": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "electric-mining-drill": {
+   "nombre": "Electric mining drill",
+   "tiempo": 2,
+   "entrada": {
+    "electronic-circuit": 3,
+    "iron-gear-wheel": 5,
+    "iron-plate": 10
+   },
+   "salida": {
+    "electric-mining-drill": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "offshore-pump": {
+   "nombre": "Offshore pump",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 2,
+    "pipe": 1,
+    "iron-gear-wheel": 1
+   },
+   "salida": {
+    "offshore-pump": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "pumpjack": {
+   "nombre": "Pumpjack",
+   "tiempo": 5,
+   "entrada": {
+    "steel-plate": 5,
+    "iron-gear-wheel": 10,
+    "electronic-circuit": 5,
+    "pipe": 10
+   },
+   "salida": {
+    "pumpjack": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "stone-furnace": {
+   "nombre": "Stone furnace",
+   "tiempo": 0.5,
+   "entrada": {
+    "stone": 5
+   },
+   "salida": {
+    "stone-furnace": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "steel-furnace": {
+   "nombre": "Steel furnace",
+   "tiempo": 3,
+   "entrada": {
+    "steel-plate": 6,
+    "stone-brick": 10
+   },
+   "salida": {
+    "steel-furnace": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "electric-furnace": {
+   "nombre": "Electric furnace",
+   "tiempo": 5,
+   "entrada": {
+    "steel-plate": 10,
+    "advanced-circuit": 5,
+    "stone-brick": 10
+   },
+   "salida": {
+    "electric-furnace": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "assembling-machine-1": {
+   "nombre": "Assembling machine 1",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 3,
+    "iron-gear-wheel": 5,
+    "iron-plate": 9
+   },
+   "salida": {
+    "assembling-machine-1": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "assembling-machine-2": {
+   "nombre": "Assembling machine 2",
+   "tiempo": 0.5,
+   "entrada": {
+    "steel-plate": 2,
+    "electronic-circuit": 3,
+    "iron-gear-wheel": 5,
+    "assembling-machine-1": 1
+   },
+   "salida": {
+    "assembling-machine-2": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "assembling-machine-3": {
+   "nombre": "Assembling machine 3",
+   "tiempo": 0.5,
+   "entrada": {
+    "speed-module": 4,
+    "assembling-machine-2": 2
+   },
+   "salida": {
+    "assembling-machine-3": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "oil-refinery": {
+   "nombre": "Oil refinery",
+   "tiempo": 8,
+   "entrada": {
+    "steel-plate": 15,
+    "iron-gear-wheel": 10,
+    "stone-brick": 10,
+    "electronic-circuit": 10,
+    "pipe": 10
+   },
+   "salida": {
+    "oil-refinery": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "chemical-plant": {
+   "nombre": "Chemical plant",
+   "tiempo": 5,
+   "entrada": {
+    "steel-plate": 5,
+    "iron-gear-wheel": 5,
+    "electronic-circuit": 5,
+    "pipe": 5
+   },
+   "salida": {
+    "chemical-plant": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "centrifuge": {
+   "nombre": "Centrifuge",
+   "tiempo": 4,
+   "entrada": {
+    "concrete": 100,
+    "steel-plate": 50,
+    "advanced-circuit": 100,
+    "iron-gear-wheel": 100
+   },
+   "salida": {
+    "centrifuge": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "lab": {
+   "nombre": "Lab",
+   "tiempo": 2,
+   "entrada": {
+    "electronic-circuit": 10,
+    "iron-gear-wheel": 10,
+    "transport-belt": 4
+   },
+   "salida": {
+    "lab": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "beacon": {
+   "nombre": "Beacon",
+   "tiempo": 15,
+   "entrada": {
+    "electronic-circuit": 20,
+    "advanced-circuit": 20,
+    "steel-plate": 10,
+    "copper-cable": 10
+   },
+   "salida": {
+    "beacon": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "speed-module": {
+   "nombre": "Speed module",
+   "tiempo": 15,
+   "entrada": {
+    "advanced-circuit": 5,
+    "electronic-circuit": 5
+   },
+   "salida": {
+    "speed-module": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "speed-module-2": {
+   "nombre": "Speed module 2",
+   "tiempo": 30,
+   "entrada": {
+    "speed-module": 4,
+    "advanced-circuit": 5,
+    "processing-unit": 5
+   },
+   "salida": {
+    "speed-module-2": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "speed-module-3": {
+   "nombre": "Speed module 3",
+   "tiempo": 60,
+   "entrada": {
+    "speed-module-2": 5,
+    "advanced-circuit": 5,
+    "processing-unit": 5
+   },
+   "salida": {
+    "speed-module-3": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "effectivity-module": {
+   "nombre": "Efficiency module",
+   "tiempo": 15,
+   "entrada": {
+    "advanced-circuit": 5,
+    "electronic-circuit": 5
+   },
+   "salida": {
+    "effectivity-module": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "effectivity-module-2": {
+   "nombre": "Efficiency module 2",
+   "tiempo": 30,
+   "entrada": {
+    "effectivity-module": 4,
+    "advanced-circuit": 5,
+    "processing-unit": 5
+   },
+   "salida": {
+    "effectivity-module-2": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "effectivity-module-3": {
+   "nombre": "Efficiency module 3",
+   "tiempo": 60,
+   "entrada": {
+    "effectivity-module-2": 5,
+    "advanced-circuit": 5,
+    "processing-unit": 5
+   },
+   "salida": {
+    "effectivity-module-3": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "productivity-module": {
+   "nombre": "Productivity module",
+   "tiempo": 15,
+   "entrada": {
+    "advanced-circuit": 5,
+    "electronic-circuit": 5
+   },
+   "salida": {
+    "productivity-module": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "productivity-module-2": {
+   "nombre": "Productivity module 2",
+   "tiempo": 30,
+   "entrada": {
+    "productivity-module": 4,
+    "advanced-circuit": 5,
+    "processing-unit": 5
+   },
+   "salida": {
+    "productivity-module-2": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "productivity-module-3": {
+   "nombre": "Productivity module 3",
+   "tiempo": 60,
+   "entrada": {
+    "productivity-module-2": 5,
+    "advanced-circuit": 5,
+    "processing-unit": 5
+   },
+   "salida": {
+    "productivity-module-3": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "rocket-silo": {
+   "nombre": "Rocket silo",
+   "tiempo": 30,
+   "entrada": {
+    "steel-plate": 1000,
+    "concrete": 1000,
+    "pipe": 100,
+    "processing-unit": 200,
+    "electric-engine-unit": 200
+   },
+   "salida": {
+    "rocket-silo": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "satellite": {
+   "nombre": "Satellite",
+   "tiempo": 5,
+   "entrada": {
+    "low-density-structure": 100,
+    "solar-panel": 100,
+    "accumulator": 100,
+    "radar": 5,
+    "processing-unit": 100,
+    "rocket-fuel": 50
+   },
+   "salida": {
+    "satellite": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "sulfuric-acid": {
+   "nombre": "Sulfuric acid",
+   "tiempo": 1,
+   "entrada": {
+    "sulfur": 5,
+    "iron-plate": 1,
+    "water": 100
+   },
+   "salida": {
+    "sulfuric-acid": 50
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "basic-oil-processing": {
+   "nombre": "Basic oil processing",
+   "tiempo": 5,
+   "entrada": {
+    "crude-oil": 100
+   },
+   "salida": {
+    "petroleum-gas": 45
+   },
+   "maquinas": [
+    "oil-refinery"
+   ]
+  },
+  "advanced-oil-processing": {
+   "nombre": "Advanced oil processing",
+   "tiempo": 5,
+   "entrada": {
+    "water": 50,
+    "crude-oil": 100
+   },
+   "salida": {
+    "heavy-oil": 25,
+    "light-oil": 45,
+    "petroleum-gas": 55
+   },
+   "maquinas": [
+    "oil-refinery"
+   ]
+  },
+  "heavy-oil-cracking": {
+   "nombre": "Heavy oil cracking to light oil",
+   "tiempo": 2,
+   "entrada": {
+    "water": 30,
+    "heavy-oil": 40
+   },
+   "salida": {
+    "light-oil": 30
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "light-oil-cracking": {
+   "nombre": "Light oil cracking to petroleum gas",
+   "tiempo": 2,
+   "entrada": {
+    "water": 30,
+    "light-oil": 30
+   },
+   "salida": {
+    "petroleum-gas": 20
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "solid-fuel-from-light-oil": {
+   "nombre": "Solid fuel",
+   "tiempo": 2,
+   "entrada": {
+    "light-oil": 10
+   },
+   "salida": {
+    "solid-fuel": 1
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "solid-fuel-from-petroleum-gas": {
+   "nombre": "Solid fuel",
+   "tiempo": 2,
+   "entrada": {
+    "petroleum-gas": 20
+   },
+   "salida": {
+    "solid-fuel": 1
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "solid-fuel-from-heavy-oil": {
+   "nombre": "Solid fuel",
+   "tiempo": 2,
+   "entrada": {
+    "heavy-oil": 20
+   },
+   "salida": {
+    "solid-fuel": 1
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "lubricant": {
+   "nombre": "Lubricant",
+   "tiempo": 1,
+   "entrada": {
+    "heavy-oil": 10
+   },
+   "salida": {
+    "lubricant": 10
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "iron-plate": {
+   "nombre": "Iron plate",
+   "tiempo": 3.2,
+   "entrada": {
+    "iron-ore": 1
+   },
+   "salida": {
+    "iron-plate": 1
+   },
+   "maquinas": [
+    "electric-furnace"
+   ]
+  },
+  "copper-plate": {
+   "nombre": "Copper plate",
+   "tiempo": 3.2,
+   "entrada": {
+    "copper-ore": 1
+   },
+   "salida": {
+    "copper-plate": 1
+   },
+   "maquinas": [
+    "electric-furnace"
+   ]
+  },
+  "steel-plate": {
+   "nombre": "Steel plate",
+   "tiempo": 16,
+   "entrada": {
+    "iron-plate": 5
+   },
+   "salida": {
+    "steel-plate": 1
+   },
+   "maquinas": [
+    "electric-furnace"
+   ]
+  },
+  "plastic-bar": {
+   "nombre": "Plastic bar",
+   "tiempo": 1,
+   "entrada": {
+    "petroleum-gas": 20,
+    "coal": 1
+   },
+   "salida": {
+    "plastic-bar": 2
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "sulfur": {
+   "nombre": "Sulfur",
+   "tiempo": 1,
+   "entrada": {
+    "water": 30,
+    "petroleum-gas": 30
+   },
+   "salida": {
+    "sulfur": 2
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "battery": {
+   "nombre": "Battery",
+   "tiempo": 4,
+   "entrada": {
+    "sulfuric-acid": 20,
+    "iron-plate": 1,
+    "copper-plate": 1
+   },
+   "salida": {
+    "battery": 1
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "explosives": {
+   "nombre": "Explosives",
+   "tiempo": 4,
+   "entrada": {
+    "sulfur": 1,
+    "coal": 1,
+    "water": 10
+   },
+   "salida": {
+    "explosives": 2
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "uranium-processing": {
+   "nombre": "Uranium processing",
+   "tiempo": 12,
+   "entrada": {
+    "uranium-ore": 10
+   },
+   "salida": {
+    "uranium-235": 0.007000000000000001,
+    "uranium-238": 0.993
+   },
+   "maquinas": [
+    "centrifuge"
+   ]
+  },
+  "copper-cable": {
+   "nombre": "Copper cable",
+   "tiempo": 0.5,
+   "entrada": {
+    "copper-plate": 1
+   },
+   "salida": {
+    "copper-cable": 2
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "iron-stick": {
+   "nombre": "Iron stick",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-plate": 1
+   },
+   "salida": {
+    "iron-stick": 2
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "iron-gear-wheel": {
+   "nombre": "Iron gear wheel",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-plate": 2
+   },
+   "salida": {
+    "iron-gear-wheel": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "empty-barrel": {
+   "nombre": "Empty barrel",
+   "tiempo": 1,
+   "entrada": {
+    "steel-plate": 1
+   },
+   "salida": {
+    "empty-barrel": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "electronic-circuit": {
+   "nombre": "Electronic circuit",
+   "tiempo": 0.5,
+   "entrada": {
+    "iron-plate": 1,
+    "copper-cable": 3
+   },
+   "salida": {
+    "electronic-circuit": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "advanced-circuit": {
+   "nombre": "Advanced circuit",
+   "tiempo": 6,
+   "entrada": {
+    "electronic-circuit": 2,
+    "plastic-bar": 2,
+    "copper-cable": 4
+   },
+   "salida": {
+    "advanced-circuit": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "processing-unit": {
+   "nombre": "Processing unit",
+   "tiempo": 10,
+   "entrada": {
+    "electronic-circuit": 20,
+    "advanced-circuit": 2,
+    "sulfuric-acid": 5
+   },
+   "salida": {
+    "processing-unit": 1
+   },
+   "maquinas": [
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "engine-unit": {
+   "nombre": "Engine unit",
+   "tiempo": 10,
+   "entrada": {
+    "steel-plate": 1,
+    "iron-gear-wheel": 1,
+    "pipe": 2
+   },
+   "salida": {
+    "engine-unit": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "electric-engine-unit": {
+   "nombre": "Electric engine unit",
+   "tiempo": 10,
+   "entrada": {
+    "engine-unit": 1,
+    "lubricant": 15,
+    "electronic-circuit": 2
+   },
+   "salida": {
+    "electric-engine-unit": 1
+   },
+   "maquinas": [
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "flying-robot-frame": {
+   "nombre": "Flying robot frame",
+   "tiempo": 20,
+   "entrada": {
+    "electric-engine-unit": 1,
+    "battery": 2,
+    "steel-plate": 1,
+    "electronic-circuit": 3
+   },
+   "salida": {
+    "flying-robot-frame": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "rocket-control-unit": {
+   "nombre": "Rocket control unit",
+   "tiempo": 30,
+   "entrada": {
+    "processing-unit": 1,
+    "speed-module": 1
+   },
+   "salida": {
+    "rocket-control-unit": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "low-density-structure": {
+   "nombre": "Low density structure",
+   "tiempo": 20,
+   "entrada": {
+    "steel-plate": 2,
+    "copper-plate": 20,
+    "plastic-bar": 5
+   },
+   "salida": {
+    "low-density-structure": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "rocket-fuel": {
+   "nombre": "Rocket fuel",
+   "tiempo": 30,
+   "entrada": {
+    "solid-fuel": 10,
+    "light-oil": 10
+   },
+   "salida": {
+    "rocket-fuel": 1
+   },
+   "maquinas": [
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "nuclear-fuel": {
+   "nombre": "Nuclear fuel",
+   "tiempo": 90,
+   "entrada": {
+    "uranium-235": 1,
+    "rocket-fuel": 1
+   },
+   "salida": {
+    "nuclear-fuel": 1
+   },
+   "maquinas": [
+    "centrifuge"
+   ]
+  },
+  "uranium-fuel-cell": {
+   "nombre": "Uranium fuel cell",
+   "tiempo": 10,
+   "entrada": {
+    "iron-plate": 10,
+    "uranium-235": 1,
+    "uranium-238": 19
+   },
+   "salida": {
+    "uranium-fuel-cell": 10
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "nuclear-fuel-reprocessing": {
+   "nombre": "Nuclear fuel reprocessing",
+   "tiempo": 60,
+   "entrada": {
+    "used-up-uranium-fuel-cell": 5
+   },
+   "salida": {
+    "uranium-238": 3
+   },
+   "maquinas": [
+    "centrifuge"
+   ]
+  },
+  "automation-science-pack": {
+   "nombre": "Automation science pack",
+   "tiempo": 5,
+   "entrada": {
+    "copper-plate": 1,
+    "iron-gear-wheel": 1
+   },
+   "salida": {
+    "automation-science-pack": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "logistic-science-pack": {
+   "nombre": "Logistic science pack",
+   "tiempo": 6,
+   "entrada": {
+    "inserter": 1,
+    "transport-belt": 1
+   },
+   "salida": {
+    "logistic-science-pack": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "military-science-pack": {
+   "nombre": "Military science pack",
+   "tiempo": 10,
+   "entrada": {
+    "piercing-rounds-magazine": 1,
+    "grenade": 1,
+    "stone-wall": 2
+   },
+   "salida": {
+    "military-science-pack": 2
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "chemical-science-pack": {
+   "nombre": "Chemical science pack",
+   "tiempo": 24,
+   "entrada": {
+    "engine-unit": 2,
+    "advanced-circuit": 3,
+    "sulfur": 1
+   },
+   "salida": {
+    "chemical-science-pack": 2
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "production-science-pack": {
+   "nombre": "Production science pack",
+   "tiempo": 21,
+   "entrada": {
+    "electric-furnace": 1,
+    "productivity-module": 1,
+    "rail": 30
+   },
+   "salida": {
+    "production-science-pack": 3
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "utility-science-pack": {
+   "nombre": "Utility science pack",
+   "tiempo": 21,
+   "entrada": {
+    "low-density-structure": 3,
+    "processing-unit": 2,
+    "flying-robot-frame": 1
+   },
+   "salida": {
+    "utility-science-pack": 3
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "pistol": {
+   "nombre": "Pistol",
+   "tiempo": 5,
+   "entrada": {
+    "copper-plate": 5,
+    "iron-plate": 5
+   },
+   "salida": {
+    "pistol": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "submachine-gun": {
+   "nombre": "Submachine gun",
+   "tiempo": 10,
+   "entrada": {
+    "iron-gear-wheel": 10,
+    "copper-plate": 5,
+    "iron-plate": 10
+   },
+   "salida": {
+    "submachine-gun": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "shotgun": {
+   "nombre": "Shotgun",
+   "tiempo": 10,
+   "entrada": {
+    "iron-plate": 15,
+    "iron-gear-wheel": 5,
+    "copper-plate": 10,
+    "wood": 5
+   },
+   "salida": {
+    "shotgun": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "combat-shotgun": {
+   "nombre": "Combat shotgun",
+   "tiempo": 10,
+   "entrada": {
+    "steel-plate": 15,
+    "iron-gear-wheel": 5,
+    "copper-plate": 10,
+    "wood": 10
+   },
+   "salida": {
+    "combat-shotgun": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "rocket-launcher": {
+   "nombre": "Rocket launcher",
+   "tiempo": 10,
+   "entrada": {
+    "iron-plate": 5,
+    "iron-gear-wheel": 5,
+    "electronic-circuit": 5
+   },
+   "salida": {
+    "rocket-launcher": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "flamethrower": {
+   "nombre": "Flamethrower",
+   "tiempo": 10,
+   "entrada": {
+    "steel-plate": 5,
+    "iron-gear-wheel": 10
+   },
+   "salida": {
+    "flamethrower": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "land-mine": {
+   "nombre": "Land mine",
+   "tiempo": 5,
+   "entrada": {
+    "steel-plate": 1,
+    "explosives": 2
+   },
+   "salida": {
+    "land-mine": 4
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "firearm-magazine": {
+   "nombre": "Firearm magazine",
+   "tiempo": 1,
+   "entrada": {
+    "iron-plate": 4
+   },
+   "salida": {
+    "firearm-magazine": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "piercing-rounds-magazine": {
+   "nombre": "Piercing rounds magazine",
+   "tiempo": 3,
+   "entrada": {
+    "firearm-magazine": 1,
+    "steel-plate": 1,
+    "copper-plate": 5
+   },
+   "salida": {
+    "piercing-rounds-magazine": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "uranium-rounds-magazine": {
+   "nombre": "Uranium rounds magazine",
+   "tiempo": 10,
+   "entrada": {
+    "piercing-rounds-magazine": 1,
+    "uranium-238": 1
+   },
+   "salida": {
+    "uranium-rounds-magazine": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "shotgun-shell": {
+   "nombre": "Shotgun shells",
+   "tiempo": 3,
+   "entrada": {
+    "copper-plate": 2,
+    "iron-plate": 2
+   },
+   "salida": {
+    "shotgun-shell": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "piercing-shotgun-shell": {
+   "nombre": "Piercing shotgun shells",
+   "tiempo": 8,
+   "entrada": {
+    "shotgun-shell": 2,
+    "copper-plate": 5,
+    "steel-plate": 2
+   },
+   "salida": {
+    "piercing-shotgun-shell": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "cannon-shell": {
+   "nombre": "Cannon shell",
+   "tiempo": 8,
+   "entrada": {
+    "steel-plate": 2,
+    "plastic-bar": 2,
+    "explosives": 1
+   },
+   "salida": {
+    "cannon-shell": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "explosive-cannon-shell": {
+   "nombre": "Explosive cannon shell",
+   "tiempo": 8,
+   "entrada": {
+    "steel-plate": 2,
+    "plastic-bar": 2,
+    "explosives": 2
+   },
+   "salida": {
+    "explosive-cannon-shell": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "uranium-cannon-shell": {
+   "nombre": "Uranium cannon shell",
+   "tiempo": 12,
+   "entrada": {
+    "cannon-shell": 1,
+    "uranium-238": 1
+   },
+   "salida": {
+    "uranium-cannon-shell": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "explosive-uranium-cannon-shell": {
+   "nombre": "Explosive uranium cannon shell",
+   "tiempo": 12,
+   "entrada": {
+    "explosive-cannon-shell": 1,
+    "uranium-238": 1
+   },
+   "salida": {
+    "explosive-uranium-cannon-shell": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "artillery-shell": {
+   "nombre": "Artillery shell",
+   "tiempo": 15,
+   "entrada": {
+    "explosive-cannon-shell": 4,
+    "radar": 1,
+    "explosives": 8
+   },
+   "salida": {
+    "artillery-shell": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "rocket": {
+   "nombre": "Rocket",
+   "tiempo": 8,
+   "entrada": {
+    "electronic-circuit": 1,
+    "explosives": 1,
+    "iron-plate": 2
+   },
+   "salida": {
+    "rocket": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "explosive-rocket": {
+   "nombre": "Explosive rocket",
+   "tiempo": 8,
+   "entrada": {
+    "rocket": 1,
+    "explosives": 2
+   },
+   "salida": {
+    "explosive-rocket": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "atomic-bomb": {
+   "nombre": "Atomic bomb",
+   "tiempo": 50,
+   "entrada": {
+    "rocket-control-unit": 10,
+    "explosives": 10,
+    "uranium-235": 30
+   },
+   "salida": {
+    "atomic-bomb": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "flamethrower-ammo": {
+   "nombre": "Flamethrower ammo",
+   "tiempo": 6,
+   "entrada": {
+    "steel-plate": 5,
+    "crude-oil": 100
+   },
+   "salida": {
+    "flamethrower-ammo": 1
+   },
+   "maquinas": [
+    "chemical-plant"
+   ]
+  },
+  "grenade": {
+   "nombre": "Grenade",
+   "tiempo": 8,
+   "entrada": {
+    "iron-plate": 5,
+    "coal": 10
+   },
+   "salida": {
+    "grenade": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "cluster-grenade": {
+   "nombre": "Cluster grenade",
+   "tiempo": 8,
+   "entrada": {
+    "grenade": 7,
+    "explosives": 5,
+    "steel-plate": 5
+   },
+   "salida": {
+    "cluster-grenade": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "poison-capsule": {
+   "nombre": "Poison capsule",
+   "tiempo": 8,
+   "entrada": {
+    "steel-plate": 3,
+    "electronic-circuit": 3,
+    "coal": 10
+   },
+   "salida": {
+    "poison-capsule": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "slowdown-capsule": {
+   "nombre": "Slowdown capsule",
+   "tiempo": 8,
+   "entrada": {
+    "steel-plate": 2,
+    "electronic-circuit": 2,
+    "coal": 5
+   },
+   "salida": {
+    "slowdown-capsule": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "defender-capsule": {
+   "nombre": "Defender capsule",
+   "tiempo": 8,
+   "entrada": {
+    "piercing-rounds-magazine": 3,
+    "electronic-circuit": 3,
+    "iron-gear-wheel": 3
+   },
+   "salida": {
+    "defender-capsule": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "distractor-capsule": {
+   "nombre": "Distractor capsule",
+   "tiempo": 15,
+   "entrada": {
+    "defender-capsule": 4,
+    "advanced-circuit": 3
+   },
+   "salida": {
+    "distractor-capsule": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "destroyer-capsule": {
+   "nombre": "Destroyer capsule",
+   "tiempo": 15,
+   "entrada": {
+    "distractor-capsule": 4,
+    "speed-module": 1
+   },
+   "salida": {
+    "destroyer-capsule": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "light-armor": {
+   "nombre": "Light armor",
+   "tiempo": 3,
+   "entrada": {
+    "iron-plate": 40
+   },
+   "salida": {
+    "light-armor": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "heavy-armor": {
+   "nombre": "Heavy armor",
+   "tiempo": 8,
+   "entrada": {
+    "copper-plate": 100,
+    "steel-plate": 50
+   },
+   "salida": {
+    "heavy-armor": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "modular-armor": {
+   "nombre": "Modular armor",
+   "tiempo": 15,
+   "entrada": {
+    "advanced-circuit": 30,
+    "steel-plate": 50
+   },
+   "salida": {
+    "modular-armor": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "power-armor": {
+   "nombre": "Power armor",
+   "tiempo": 20,
+   "entrada": {
+    "processing-unit": 40,
+    "electric-engine-unit": 20,
+    "steel-plate": 40
+   },
+   "salida": {
+    "power-armor": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "power-armor-mk2": {
+   "nombre": "Power armor MK2",
+   "tiempo": 25,
+   "entrada": {
+    "effectivity-module-2": 25,
+    "speed-module-2": 25,
+    "processing-unit": 60,
+    "electric-engine-unit": 40,
+    "low-density-structure": 30
+   },
+   "salida": {
+    "power-armor-mk2": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "solar-panel-equipment": {
+   "nombre": "Portable solar panel",
+   "tiempo": 10,
+   "entrada": {
+    "solar-panel": 1,
+    "advanced-circuit": 2,
+    "steel-plate": 5
+   },
+   "salida": {
+    "solar-panel-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "fusion-reactor-equipment": {
+   "nombre": "Portable fusion reactor",
+   "tiempo": 10,
+   "entrada": {
+    "processing-unit": 200,
+    "low-density-structure": 50
+   },
+   "salida": {
+    "fusion-reactor-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "battery-equipment": {
+   "nombre": "Personal battery",
+   "tiempo": 10,
+   "entrada": {
+    "battery": 5,
+    "steel-plate": 10
+   },
+   "salida": {
+    "battery-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "battery-mk2-equipment": {
+   "nombre": "Personal battery MK2",
+   "tiempo": 10,
+   "entrada": {
+    "battery-equipment": 10,
+    "processing-unit": 15,
+    "low-density-structure": 5
+   },
+   "salida": {
+    "battery-mk2-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "belt-immunity-equipment": {
+   "nombre": "Belt immunity equipment",
+   "tiempo": 10,
+   "entrada": {
+    "advanced-circuit": 5,
+    "steel-plate": 10
+   },
+   "salida": {
+    "belt-immunity-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "exoskeleton-equipment": {
+   "nombre": "Exoskeleton",
+   "tiempo": 10,
+   "entrada": {
+    "processing-unit": 10,
+    "electric-engine-unit": 30,
+    "steel-plate": 20
+   },
+   "salida": {
+    "exoskeleton-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "personal-roboport-equipment": {
+   "nombre": "Personal roboport",
+   "tiempo": 10,
+   "entrada": {
+    "advanced-circuit": 10,
+    "iron-gear-wheel": 40,
+    "steel-plate": 20,
+    "battery": 45
+   },
+   "salida": {
+    "personal-roboport-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "personal-roboport-mk2-equipment": {
+   "nombre": "Personal roboport MK2",
+   "tiempo": 20,
+   "entrada": {
+    "personal-roboport-equipment": 5,
+    "processing-unit": 100,
+    "low-density-structure": 20
+   },
+   "salida": {
+    "personal-roboport-mk2-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "night-vision-equipment": {
+   "nombre": "Nightvision",
+   "tiempo": 10,
+   "entrada": {
+    "advanced-circuit": 5,
+    "steel-plate": 10
+   },
+   "salida": {
+    "night-vision-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "energy-shield-equipment": {
+   "nombre": "Energy shield",
+   "tiempo": 10,
+   "entrada": {
+    "advanced-circuit": 5,
+    "steel-plate": 10
+   },
+   "salida": {
+    "energy-shield-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "energy-shield-mk2-equipment": {
+   "nombre": "Energy shield MK2",
+   "tiempo": 10,
+   "entrada": {
+    "energy-shield-equipment": 10,
+    "processing-unit": 5,
+    "low-density-structure": 5
+   },
+   "salida": {
+    "energy-shield-mk2-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "personal-laser-defense-equipment": {
+   "nombre": "Personal laser defense",
+   "tiempo": 10,
+   "entrada": {
+    "processing-unit": 20,
+    "low-density-structure": 5,
+    "laser-turret": 5
+   },
+   "salida": {
+    "personal-laser-defense-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "discharge-defense-equipment": {
+   "nombre": "Discharge defense",
+   "tiempo": 10,
+   "entrada": {
+    "processing-unit": 5,
+    "steel-plate": 20,
+    "laser-turret": 10
+   },
+   "salida": {
+    "discharge-defense-equipment": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "discharge-defense-remote": {
+   "nombre": "Discharge defense remote",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 1
+   },
+   "salida": {
+    "discharge-defense-remote": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "stone-wall": {
+   "nombre": "Wall",
+   "tiempo": 0.5,
+   "entrada": {
+    "stone-brick": 5
+   },
+   "salida": {
+    "stone-wall": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "gate": {
+   "nombre": "Gate",
+   "tiempo": 0.5,
+   "entrada": {
+    "stone-wall": 1,
+    "steel-plate": 2,
+    "electronic-circuit": 2
+   },
+   "salida": {
+    "gate": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "gun-turret": {
+   "nombre": "Gun turret",
+   "tiempo": 8,
+   "entrada": {
+    "iron-gear-wheel": 10,
+    "copper-plate": 10,
+    "iron-plate": 20
+   },
+   "salida": {
+    "gun-turret": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "laser-turret": {
+   "nombre": "Laser turret",
+   "tiempo": 20,
+   "entrada": {
+    "steel-plate": 20,
+    "electronic-circuit": 20,
+    "battery": 12
+   },
+   "salida": {
+    "laser-turret": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "flamethrower-turret": {
+   "nombre": "Flamethrower turret",
+   "tiempo": 20,
+   "entrada": {
+    "steel-plate": 30,
+    "iron-gear-wheel": 15,
+    "pipe": 10,
+    "engine-unit": 5
+   },
+   "salida": {
+    "flamethrower-turret": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "artillery-turret": {
+   "nombre": "Artillery turret",
+   "tiempo": 40,
+   "entrada": {
+    "steel-plate": 60,
+    "concrete": 60,
+    "iron-gear-wheel": 40,
+    "advanced-circuit": 20
+   },
+   "salida": {
+    "artillery-turret": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "artillery-targeting-remote": {
+   "nombre": "Artillery targeting remote",
+   "tiempo": 0.5,
+   "entrada": {
+    "processing-unit": 1,
+    "radar": 1
+   },
+   "salida": {
+    "artillery-targeting-remote": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  },
+  "radar": {
+   "nombre": "Radar",
+   "tiempo": 0.5,
+   "entrada": {
+    "electronic-circuit": 5,
+    "iron-gear-wheel": 5,
+    "iron-plate": 10
+   },
+   "salida": {
+    "radar": 1
+   },
+   "maquinas": [
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "assembling-machine-3"
+   ]
+  }
+ }
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificador de producción para Factorio</title>
+<style>
+  :root { --borde:#d0d7de; --suave:#f6f8fa; --txt:#1f2328; --acento:#0b5cad; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--txt); background:#fff; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  h2 { font-size:1.1rem; margin:28px 0 8px; }
+  p.sub { margin:0 0 20px; color:#57606a; }
+  .panel { border:1px solid var(--borde); border-radius:8px; background:var(--suave); padding:16px; }
+  .campos { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  label { display:block; font-weight:600; font-size:.9rem; margin-bottom:4px; }
+  input[type=text], input[type=number] { width:100%; padding:7px 9px; border:1px solid var(--borde); border-radius:6px; font:inherit; background:#fff; }
+  input[type=range] { width:100%; }
+  .ayuda { font-size:.8rem; color:#57606a; margin-top:2px; }
+  .fila { display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-top:14px; }
+  .fila label { display:inline; font-weight:400; }
+  button { background:var(--acento); color:#fff; border:0; border-radius:6px; padding:8px 18px; font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  #estado { margin:14px 0; padding:10px 12px; border-radius:6px; background:#fff8c5; border:1px solid #eac54f; }
+  #estado.ok { display:none; }
+  #estado.error { background:#ffebe9; border-color:#ff8182; }
+  .metricas { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:6px; }
+  .metrica { border:1px solid var(--borde); border-radius:8px; padding:10px 12px; }
+  .metrica .v { font-size:1.5rem; font-weight:700; }
+  .metrica .t { font-size:.8rem; color:#57606a; }
+  .cols { display:grid; grid-template-columns:3fr 2fr; gap:20px; }
+  @media (max-width:800px) { .cols { grid-template-columns:1fr; } }
+  table { border-collapse:collapse; width:100%; font-size:.88rem; }
+  th, td { padding:5px 8px; border-bottom:1px solid var(--borde); text-align:left; }
+  th { background:var(--suave); }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .scroll { overflow:auto; max-height:420px; border:1px solid var(--borde); border-radius:6px; }
+  #grafo { overflow:auto; border:1px solid var(--borde); border-radius:6px; background:#fff; padding:8px; }
+  #grafo svg { max-width:none; height:auto; }
+  footer { margin-top:36px; font-size:.8rem; color:#57606a; border-top:1px solid var(--borde); padding-top:12px; word-break:break-all; }
+  code { background:var(--suave); padding:1px 4px; border-radius:4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Planificador de producción para Factorio</h1>
+  <p class="sub">Dado un producto y una tasa de producción, calcula el plan de menor costo (electricidad y
+  contaminación): qué recetas usar, qué tipo y cuántas máquinas, y cuántas materias primas. Todo se calcula en
+  tu navegador con el mismo <a href="planificador.py"><code>planificador.py</code></a> que se entrega.</p>
+
+  <div class="panel">
+    <div class="campos">
+      <div>
+        <label for="producto">Producto objetivo</label>
+        <input type="text" id="producto" list="lista-productos" value="chemical-science-pack" autocomplete="off">
+        <datalist id="lista-productos"></datalist>
+        <div class="ayuda">Escribe para buscar (por ejemplo <code>solid-fuel</code>).</div>
+      </div>
+      <div>
+        <label for="tasa">Tasa (unidades por minuto)</label>
+        <input type="number" id="tasa" value="60" min="0.1" step="any">
+      </div>
+      <div>
+        <label for="alfa">Peso α de la electricidad: <span id="alfa-val">0,50</span></label>
+        <input type="range" id="alfa" min="0" max="1" step="0.05" value="0.5">
+        <div class="ayuda">Contaminación = 1 − α. Con α = 1 solo importa la electricidad.</div>
+      </div>
+    </div>
+    <div class="fila">
+      <div style="flex:1; min-width:260px">
+        <label for="extra" style="font-weight:600; font-size:.9rem">Materias primas adicionales (opcional)</label>
+        <input type="text" id="extra" placeholder="por ejemplo: iron-plate,copper-plate" autocomplete="off">
+      </div>
+      <div><input type="checkbox" id="refinar"> <label for="refinar">Aplicar mejora local</label></div>
+      <button id="calcular" disabled>Calcular</button>
+    </div>
+  </div>
+
+  <div id="estado">Cargando Python en el navegador (la primera vez puede tardar unos segundos)…</div>
+
+  <div id="resultado" hidden>
+    <h2>Resumen del plan</h2>
+    <div class="metricas" id="metricas"></div>
+
+    <div class="cols">
+      <div>
+        <h2>Recetas del plan</h2>
+        <div class="scroll"><table id="t-recetas"></table></div>
+      </div>
+      <div>
+        <h2>Máquinas por tipo</h2>
+        <table id="t-tipos"></table>
+        <h2>Materias primas por minuto</h2>
+        <table id="t-crudas"></table>
+      </div>
+    </div>
+
+    <h2>Grafo resultado (flujos en unidades por minuto)</h2>
+    <div id="grafo"></div>
+    <div class="ayuda">Cajas grises: recetas activas (tipo y cantidad de máquinas). Líneas punteadas: subproductos que el plan no aprovecha.</div>
+  </div>
+
+  <footer>
+    El contraste con programación lineal solo está disponible por línea de comandos (<code>--lp</code>), ver README.<br>
+    <strong>Código ejecutado:</strong>
+    <a href="planificador.py">planificador.py</a> (SHA-256 <span id="h-plan">…</span>),
+    <a href="web_app.py">web_app.py</a> (SHA-256 <span id="h-web">…</span>),
+    <a href="datos_factorio.json">datos_factorio.json</a> (SHA-256 <span id="h-datos">…</span>).
+    Se pueden comparar con <code>sha256sum</code> sobre los archivos entregados.
+  </footer>
+</main>
+
+<script src="vendor/pyodide/pyodide.js"></script>
+<script src="vendor/viz-global.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 2) => Number(x).toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let py = null, app = null, viz = null, ocupado = false;
+
+function estado(texto, clase = "") {
+  const e = $("estado");
+  e.textContent = texto; e.className = clase;
+  e.style.display = (clase === "ok") ? "none" : "block";
+}
+
+async function sha256(buf) {
+  const h = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function traer(nombre, huella) {
+  const r = await fetch(nombre, { cache: "no-cache" });
+  if (!r.ok) throw new Error("No se pudo cargar " + nombre);
+  const buf = await r.arrayBuffer();
+  py.FS.writeFile(nombre, new Uint8Array(buf));          // exactamente los bytes que se muestran con su hash
+  try { $(huella).textContent = (await sha256(buf)).slice(0, 16) + "…"; } catch (_) { $(huella).textContent = "(no disponible)"; }
+}
+
+async function iniciar() {
+  try {
+    py = await loadPyodide({ indexURL: "vendor/pyodide/" });
+    await traer("planificador.py", "h-plan");
+    await traer("web_app.py", "h-web");
+    await traer("datos_factorio.json", "h-datos");
+    py.runPython("import importlib, sys; sys.path.insert(0, '.'); importlib.invalidate_caches()");
+    app = py.pyimport("web_app");
+    const lista = JSON.parse(app.productos());
+    $("lista-productos").innerHTML = lista.map(p => `<option value="${esc(p)}">`).join("");
+    try { viz = await Viz.instance(); } catch (e) { viz = null; }
+    $("calcular").disabled = false;
+    estado("", "ok");
+    await calcular();
+  } catch (e) {
+    estado("No se pudo iniciar la aplicación: " + e.message, "error");
+  }
+}
+
+function tabla(el, cab, filas, num = []) {
+  el.innerHTML = "<thead><tr>" + cab.map((c, i) => `<th class="${num.includes(i) ? "n" : ""}">${esc(c)}</th>`).join("") + "</tr></thead><tbody>" +
+    filas.map(f => "<tr>" + f.map((c, i) => `<td class="${num.includes(i) ? "n" : ""}">${esc(c)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+}
+
+async function calcular() {
+  if (!app || ocupado) return;
+  ocupado = true; $("calcular").disabled = true;
+  try {
+    await new Promise(r => setTimeout(r, 0));             // deja pintar el botón deshabilitado
+    const r = JSON.parse(app.consultar(
+      $("producto").value.trim(), parseFloat($("tasa").value), parseFloat($("alfa").value),
+      $("extra").value, $("refinar").checked));
+    if (r.error) { estado(r.error, "error"); $("resultado").hidden = true; return; }
+    estado("", "ok"); $("resultado").hidden = false;
+
+    $("metricas").innerHTML = [
+      [fmt(r.costo, 3), "Costo Z (máquinas enteras)"],
+      [fmt(r.fraccionario, 3), "Costo fraccionario"],
+      [fmt(r.kw, 0), "Electricidad (kW)"],
+      [fmt(r.cont, 0), "Contaminación (por minuto)"],
+      [fmt(r.n_maquinas, 0), "Máquinas en total"],
+    ].map(([v, t]) => `<div class="metrica"><div class="v">${esc(v)}</div><div class="t">${esc(t)}</div></div>`).join("");
+
+    tabla($("t-recetas"), ["Receta", "Ejecuciones/min", "Máquina", "Cantidad", "Capacidad ociosa"],
+      r.recetas.map(x => [x.receta, fmt(x.e), x.maquina, x.M, fmt(x.ocio)]), [1, 3, 4]);
+    tabla($("t-tipos"), ["Máquina", "Cantidad"], r.tipos.map(([k, v]) => [k, v]), [1]);
+    tabla($("t-crudas"), ["Materia prima", "Unidades/min"], r.crudas.map(([k, v]) => [k, fmt(v)]), [1]);
+
+    const g = $("grafo");
+    if (viz) { g.innerHTML = ""; g.appendChild(viz.renderSVGElement(r.dot)); }
+    else { g.innerHTML = "<pre>" + esc(r.dot) + "</pre>"; }
+  } catch (e) {
+    estado("Error: " + e.message, "error");
+  } finally {
+    ocupado = false; $("calcular").disabled = false;
+  }
+}
+
+$("alfa").addEventListener("input", () => { $("alfa-val").textContent = fmt($("alfa").value, 2); });
+$("calcular").addEventListener("click", calcular);
+["producto", "tasa", "extra"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") calcular(); }));
+iniciar();
+</script>
+</body>
+</html>
